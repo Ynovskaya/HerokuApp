@@ -6,11 +6,10 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
-
 import java.time.Duration;
 import java.util.List;
 
-public class RemoveElement {
+public class AddRemoveElementsTest {
 
     WebDriver driver;
 
@@ -21,7 +20,7 @@ public class RemoveElement {
     }
 
     @Test
-    public void removeElement(){
+    public void checkAddRemoveElements() {
         driver.get("https://the-internet.herokuapp.com/add_remove_elements/");
         driver.findElement(By.xpath("//button[text()='Add Element']")).click();
         driver.findElement(By.xpath("//button[text()='Add Element']")).click();
@@ -29,7 +28,8 @@ public class RemoveElement {
         SoftAssert softAssert = new SoftAssert();
         softAssert.assertEquals(deleteButtons.size(), 2);
         deleteButtons.get(1).click();
-        List<WebElement> deleteButtonsAfterDelete = driver.findElements(By.xpath("//button[text()='Delete']"));
+        List<WebElement> deleteButtonsAfterDelete = driver.findElements(By.xpath
+                ("//button[text()='Delete']"));
         softAssert.assertEquals(deleteButtonsAfterDelete.size(), 1);
         softAssert.assertAll();
     }
